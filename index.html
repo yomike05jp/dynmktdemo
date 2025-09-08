@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northern Trust Dynamic Market | Creative Breakdown Key</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #ffffff;
+            color: #0f172a;
+            line-height: 1.6;
+        }
+
+        .container {
+            min-height: 100vh;
+            padding: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .live-data-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .refresh-btn {
+            background: transparent;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.375rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .refresh-btn:hover {
+            background-color: #f8fafc;
+        }
+
+        .refresh-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .refresh-icon {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .refresh-icon.spinning {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .data-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .data-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .data-value {
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        .data-value.large {
+            font-size: 1.25rem;
+        }
+
+        .positive {
+            color: #16a34a;
+        }
+
+        .negative {
+            color: #dc2626;
+        }
+
+        .timestamp {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-align: center;
+            padding-top: 0.5rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .condition-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .condition-dot {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .condition-text {
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .badge {
+            background-color: #f1f5f9;
+            color: #475569;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        .description {
+            font-size: 0.875rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .description p {
+            margin-bottom: 0.5rem;
+        }
+
+        .warning {
+            color: #d97706;
+            font-weight: 500;
+        }
+
+        .ad-container {
+            margin-bottom: 1rem;
+        }
+
+        .ad-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .ad-frame-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .ad-frame {
+            min-width: 970px;
+            height: 250px;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .ad-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .breakdown-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .breakdown-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+
+        .breakdown-dot {
+            width: 1rem;
+            height: 1rem;
+            border-radius: 0.25rem;
+        }
+
+        .breakdown-text {
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .breakdown-image {
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .breakdown-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .bg-green-600 { background-color: #16a34a; }
+        .bg-green-400 { background-color: #4ade80; }
+        .bg-yellow-400 { background-color: #facc15; }
+        .bg-red-500 { background-color: #ef4444; }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .card-content {
+                padding: 1rem;
+            }
+            
+            .data-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+            
+            .condition-text {
+                font-size: 1rem;
+            }
+            
+            .breakdown-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Northern Trust Dynamic Market | Creative Breakdown Key</h1>
+        </div>
+
+        <!-- Live Data Section -->
+        <div class="card">
+            <div class="card-header">
+                <div class="live-data-header">
+                    <div class="card-title" style="font-size: 0.875rem; font-weight: 500; color: #64748b;">LIVE DATA</div>
+                    <button class="refresh-btn" onclick="refreshMarketData()" id="refreshBtn">
+                        <svg class="refresh-icon" id="refreshIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-label">TICKER</div>
+                        <div class="data-value">S&P 500 INDEX</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">CURRENT PRICE</div>
+                        <div class="data-value large" id="currentPrice">$6,387.96</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">% CHANGE</div>
+                        <div class="data-value large negative" id="percentChange">-0.37%</div>
+                    </div>
+                </div>
+                <div class="timestamp">
+                    Last refreshed: <span id="lastRefresh"></span>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <!-- Live Ad Tag -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Live Ad Tag</div>
+            </div>
+            <div class="card-content">
+                <!-- S&P 500 Indicator -->
+                <div class="condition-indicator" style="background-color: #f8fafc; padding: 0.75rem; border-radius: 0.5rem; margin-bottom: 1.5rem;">
+                    <div class="condition-dot bg-red-500" id="adConditionDot"></div>
+                    <span class="condition-text" id="adConditionText" style="font-size: 1rem;">S&P 500 Below 0%</span>
+                    <span class="badge">LIVE</span>
+                </div>
+
+                <!-- Ad Tag iframe -->
+                <div class="ad-container">
+                    <!---div class="ad-label">970x250 Banner Space:</div--->
+                    <div class="ad-frame-container">
+                        <div class="ad-frame">
+                            <div id="adTagContainer" style="width: 970px; height: 250px; margin: 0 auto;background-color: #f8fafc; display: flex; align-items: center; justify-content: center; color: #64748b;">
+                                <iframe id="adIframe" src="index_970x250.html" style="width:970px;height:250px;border:0;"></iframe>
+                               
+                                <!---div style="text-align: center;">
+                                    <div style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">Dynamic Ad Tag</div>
+                                    <div style="font-size: 0.875rem;">Ad content will load here based on market conditions</div>
+                                </div--->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Market Condition -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">LIVE MARKET CONDITION:</div>
+            </div>
+            <div class="card-content">
+                <div class="condition-indicator">
+                    <div class="condition-dot bg-red-500" id="conditionDot"></div>
+                    <span class="condition-text" id="conditionText">S&P 500 Below 0%</span>
+                </div>
+                <div class="description">
+                 
+
+                    <p>When testing the ad tag, confirm you see the creative mapped to the S&P 500's current daily percent change to verify the dynamic creative is serving correctly.</p>
+                    <p>The default creative for after hours and weekends is based on the closing price at the end of each business day and Fridays for the weekend creative.</p>
+                    <p class="warning">Note: Live market data has a 10-minute delay which may cause discrepancies between the live market price and ad tag display.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Conditions Table -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Market Condition Creative Breakdown</div>
+            </div>
+            <div class="card-content">
+                <div class="breakdown-grid">
+                    <div class="breakdown-item">
+                        <div class="breakdown-header">
+                            <div class="breakdown-dot bg-green-600"></div>
+                            <span class="breakdown-text">S&P 500 +1% or higher</span>
+                            <span class="badge" id="badge-high" style="display: none;">CURRENT</span>
+                        </div>
+                        <div class="breakdown-image">
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/northerntrust-up2-EUgjTaV1NUy6GREKsyr96E5MVLadEg.gif" alt="Northern Trust banner: GREATER IS ELEVATING THE FAMILY NAME TO GREATER HEIGHTS">
+                        </div>
+                    </div>
+
+                    <div class="breakdown-item">
+                        <div class="breakdown-header">
+                            <div class="breakdown-dot bg-red-500"></div>
+                            <span class="breakdown-text">S&P 500 Below 0%</span>
+                            <span class="badge" id="badge-negative" style="display: none;">CURRENT</span>
+                        </div>
+                        <div class="breakdown-image">
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/northerntrust-down-HSOWfx4BDUF2Njz0x28jqjwC5ibBWp.gif" alt="Northern Trust banner: 7 IN 10 WEALTHY FAMILIES LOSE THEIR FORTUNE BY THE SECOND GENERATION">
+                        </div>
+                    </div>
+
+                    <div class="breakdown-item">
+                        <div class="breakdown-header">
+                            <div class="breakdown-dot bg-yellow-400"></div>
+                            <span class="breakdown-text">S&P 500 0% to +0.49%</span>
+                            <span class="badge" id="badge-low" style="display: none;">CURRENT</span>
+                        </div>
+                        <div class="breakdown-image">
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/northerntrust-up1-yfIUcnB07K3OZXNoXgNDcMZOeqOGmI.gif" alt="Northern Trust banner: GREATER IS ELEVATING THE FAMILY NAME INTO AN ICON">
+                        </div>
+                    </div>
+
+                    <div class="breakdown-item">
+                        <div class="breakdown-header">
+                            <div class="breakdown-dot bg-green-400"></div>
+                            <span class="breakdown-text">S&P 500 +0.5% to +0.99%</span>
+                            <span class="badge" id="badge-medium" style="display: none;">CURRENT</span>
+                        </div>
+                        <div class="breakdown-image">
+                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/northerntrust-up3-B3yzY2mcCPtY1OSgdbYi8BciOyWSf8.gif" alt="Northern Trust banner: GREATER IS TRANSFORMING SHARED VALUES INTO SHARES">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Market data state
+        let marketData = {
+            price: 6387.96,
+            change: -23.64,
+            changePercent: -0.37
+        };
+
+        let lastRefresh = new Date();
+
+        // Fetch real S&P 500 data
+        async function fetchRealMarketData() {
+            try {
+                // Using Yahoo Finance API proxy for S&P 500 (^GSPC)
+                const response = await fetch('https://hs.interpolls.com/cache/demos/dynmkt/sp500.json');
+                const data = await response.json();
+                
+                if (data.chart && data.chart.result && data.chart.result[0]) {
+                    const result = data.chart.result[0];
+                    const meta = result.meta;
+                    const currentPrice = meta.regularMarketPrice || meta.previousClose;
+                    const previousClose = meta.previousClose;
+                    const change = currentPrice - previousClose;
+                    const changePercent = (change / previousClose) * 100;
+                    
+                    return {
+                        price: currentPrice,
+                        change: change,
+                        changePercent: changePercent,
+                        timestamp: new Date(meta.regularMarketTime * 1000) // Convert Unix timestamp
+                    };
+                }
+                throw new Error('Invalid data format');
+            } catch (error) {
+                console.log('[v0] Error fetching real market data:', error);
+                // Fallback to simulated data if API fails
+                return null;
+            }
+        }
+
+        // Initialize ad tag
+        function initializeAdTag() {
+            const adContainer = document.getElementById('adTagContainer');
+            
+            // Clear container and set up proper structure
+            adContainer.innerHTML = '';
+            adContainer.style.backgroundColor = '#ffffff';
+            adContainer.style.border = '1px solid #e2e8f0';
+            
+            // Create and insert the ad tag scripts with proper variable handling
+            const script1 = document.createElement('script');
+            script1.innerHTML = `
+                var ipoll_c = 9801;
+                var cmpid = "demos/dynmkt/970";
+                var ipoll_link2 = "%%CLICK_URL_UNESC%%";
+                var ipoll_gdpr = "$" + "{GDPR}";
+                var ipoll_tcstr = "$" + "{GDPR_CONSENT_755}";
+            `;
+            
+            const script2 = document.createElement('script');
+            script2.src = "https://hs.interpolls.com/inter_6_101.js";
+            script2.async = true;
+            
+            // Add error handling for ad loading
+            script2.onerror = function() {
+                adContainer.innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #64748b; text-align: center;"><div><div style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">Ad Tag Loading...</div><div style="font-size: 0.875rem;">Dynamic banner will appear here</div></div></div>';
+            };
+            
+            // Append scripts to document head for proper execution
+            document.head.appendChild(script1);
+            document.head.appendChild(script2);
+            
+            // Add fallback content while ad loads
+            setTimeout(() => {
+                if (adContainer.children.length === 0) {
+                    adContainer.innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #64748b; text-align: center;"><div><div style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">Dynamic Ad Active</div><div style="font-size: 0.875rem;">Northern Trust banner serving based on S&P 500 performance</div></div></div>';
+                }
+            }, 2000);
+        }
+
+        // Update market data display
+        function updateDisplay() {
+            // Update price and change
+            document.getElementById('currentPrice').textContent = `$${marketData.price.toFixed(2)}`;
+            
+            const changeElement = document.getElementById('percentChange');
+            const changeText = `${marketData.changePercent >= 0 ? '+' : ''}${marketData.changePercent.toFixed(2)}%`;
+            changeElement.textContent = changeText;
+            changeElement.className = `data-value large ${marketData.changePercent >= 0 ? 'positive' : 'negative'}`;
+
+            // Update timestamp
+            document.getElementById('lastRefresh').textContent = formatTimestamp(lastRefresh);
+
+            // Update market condition
+            const condition = getMarketCondition(marketData.changePercent);
+            const color = getConditionColor(marketData.changePercent);
+            
+            document.getElementById('conditionText').textContent = condition;
+            document.getElementById('conditionDot').className = `condition-dot ${color}`;
+            
+            document.getElementById('adConditionText').textContent = condition;
+            document.getElementById('adConditionDot').className = `condition-dot ${color}`;
+
+            // Update current badges
+            updateCurrentBadges(condition);
+        }
+
+        // Get market condition text
+        function getMarketCondition(changePercent) {
+            if (changePercent >= 1.0) return "S&P 500 +1% or higher";
+            if (changePercent >= 0.5) return "S&P 500 +0.5% to +0.99%";
+            if (changePercent >= 0) return "S&P 500 0% to +0.49%";
+            return "S&P 500 Below 0%";
+        }
+
+        // Get condition color class
+        function getConditionColor(changePercent) {
+            if (changePercent >= 1.0) return "bg-green-600";
+            if (changePercent >= 0.5) return "bg-green-400";
+            if (changePercent >= 0) return "bg-yellow-400";
+            return "bg-red-500";
+        }
+
+        // Update current badges
+        function updateCurrentBadges(currentCondition) {
+            // Hide all badges
+            document.getElementById('badge-high').style.display = 'none';
+            document.getElementById('badge-medium').style.display = 'none';
+            document.getElementById('badge-low').style.display = 'none';
+            document.getElementById('badge-negative').style.display = 'none';
+
+            // Show current badge
+            if (currentCondition === "S&P 500 +1% or higher") {
+                document.getElementById('badge-high').style.display = 'inline';
+            } else if (currentCondition === "S&P 500 +0.5% to +0.99%") {
+                document.getElementById('badge-medium').style.display = 'inline';
+            } else if (currentCondition === "S&P 500 0% to +0.49%") {
+                document.getElementById('badge-low').style.display = 'inline';
+            } else if (currentCondition === "S&P 500 Below 0%") {
+                document.getElementById('badge-negative').style.display = 'inline';
+            }
+        }
+
+        // Format timestamp
+        function formatTimestamp(date) {
+            return date.toLocaleString("en-US", {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false
+            });
+        }
+
+        // Refresh market data
+        async function refreshMarketData() {
+            document.getElementById('adIframe').contentWindow.location.reload();
+            
+            const refreshBtn = document.getElementById('refreshBtn');
+            const refreshIcon = document.getElementById('refreshIcon');
+            
+            refreshBtn.disabled = true;
+            refreshIcon.classList.add('spinning');
+
+            try {
+                const realData = await fetchRealMarketData();
+                
+                if (realData) {
+                    // Use real market data
+                    marketData = {
+                        price: realData.price,
+                        change: realData.change,
+                        changePercent: realData.changePercent
+                    };
+                    // Use the actual market data timestamp
+                    lastRefresh = realData.timestamp;
+                } else {
+                    // Fallback: keep current data but update timestamp to show when refresh was attempted
+                    lastRefresh = new Date();
+                    console.log('[v0] Using cached data due to API unavailability');
+                }
+            } catch (error) {
+                console.log('[v0] Error in refresh:', error);
+                // Update timestamp to show when refresh was attempted
+                lastRefresh = new Date();
+            }
+
+            setTimeout(() => {
+                updateDisplay();
+                refreshBtn.disabled = false;
+                refreshIcon.classList.remove('spinning');
+            }, 500);
+        }
+
+        // Auto-refresh every 5 minutes
+        setInterval(refreshMarketData, 300000);
+
+        // Initialize display and fetch real data
+        async function initialize() {
+            // Try to fetch real data on initial load
+            const realData = await fetchRealMarketData();
+            if (realData) {
+                marketData = {
+                    price: realData.price,
+                    change: realData.change,
+                    changePercent: realData.changePercent
+                };
+                lastRefresh = realData.timestamp;
+            }
+            
+            updateDisplay();
+            //initializeAdTag();
+        }
+
+        // Start the application
+        initialize();
+    </script>
+</body>
+</html>

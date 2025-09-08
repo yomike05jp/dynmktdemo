@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Tag</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 970px;
+            height: 250px;
+            background: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+        #adContainer {
+            width: 970px;
+            height: 250px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            box-sizing: border-box;
+        }
+        .fallback-content {
+            text-align: center;
+            color: #1e293b;
+            font-size: 16px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 400px;
+        }
+        .fallback-content h3 {
+            margin: 0 0 10px 0;
+            color: #0f172a;
+            font-size: 18px;
+        }
+        .fallback-content p {
+            margin: 5px 0;
+        }
+        .status-text {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .error-text {
+            color: #dc2626;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="adContainer">
+        <div class="fallback-content">
+            <h3>Northern Trust Ad Tag</h3>
+            <p><strong>970x250 Banner Space</strong></p>
+            <p class="status-text">Loading external ad script...</p>
+        </div>
+    </div>
+
+    <script>
+        console.log('[v0] Ad tag page loading...');
+        
+        // Ad tag variables
+        var ipoll_c = 9801;
+        var cmpid = "demos/dynmkt/970";
+        var ipoll_link2 = "%%CLICK_URL_UNESC%%";
+        var ipoll_gdpr = "${GDPR}";
+        var ipoll_tcstr = "${GDPR_CONSENT_755}";
+
+        // Enhanced fallback content function
+        function showFallbackContent(message, isError = false) {
+            const container = document.getElementById('adContainer');
+            const statusClass = isError ? 'error-text' : '';
+            
+            container.innerHTML = `
+                <div class="fallback-content">
+                    <h3>Northern Trust Ad Tag</h3>
+                    <p><strong>970x250 Banner Space</strong></p>
+                    <p class="status-text ${statusClass}">${message}</p>
+                    <p style="font-size: 12px; margin-top: 10px;">
+                        ${isError ? 'Serve from HTTP server (localhost) to see live ads' : 'Dynamic banner will display here'}
+                    </p>
+                </div>
+            `;
+        }
+
+        // Try to load the external ad script
+        function loadAdScript() {
+            console.log('[v0] Attempting to load ad script...');
+            
+            try {
+                var script = document.createElement('script');
+                script.src = 'https://hs.interpolls.com/inter_6_101.js';
+                script.async = true;
+                
+                script.onload = function() {
+                    console.log('[v0] Ad script loaded successfully');
+                    // The external script should handle the ad display
+                };
+                
+                script.onerror = function() {
+                    console.log('[v0] Ad script failed to load - showing fallback');
+                    showFallbackContent('External ad script blocked by browser security', true);
+                };
+                
+                document.head.appendChild(script);
+                
+                // Timeout fallback in case script doesn't respond
+                setTimeout(() => {
+                    const container = document.getElementById('adContainer');
+                    if (container && container.innerHTML.includes('Loading external ad script')) {
+                        console.log('[v0] Ad script timeout - showing fallback');
+                        showFallbackContent('Ad script taking too long to load', true);
+                    }
+                }, 5000);
+                
+            } catch (error) {
+                console.log('[v0] Error loading ad script:', error);
+                showFallbackContent('Unable to load ad content', true);
+            }
+        }
+
+        // Ensure content is always visible
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('[v0] DOM loaded, initializing ad tag...');
+            loadAdScript();
+        });
+
+        // Fallback for older browsers
+        window.addEventListener('load', function() {
+            console.log('[v0] Window loaded');
+            // Double-check that something is displayed
+            setTimeout(() => {
+                const container = document.getElementById('adContainer');
+                if (!container || container.innerHTML.trim() === '') {
+                    console.log('[v0] Container empty, showing emergency fallback');
+                    showFallbackContent('Ad tag initialized', false);
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
